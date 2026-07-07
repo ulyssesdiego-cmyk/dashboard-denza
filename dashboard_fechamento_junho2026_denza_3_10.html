@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Fechamento — Junho 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0f14;--bg2:#13151c;--bg3:#1a1d27;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#e8eaf0;--text2:#9196a8;--text3:#5c6070;
+  --green:#1D9E75;--gl:#2ec99a;--red:#E24B4A;
+  --blue:#378ADD;--amber:#EF9F27;--navy:#185FA5;
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:18px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.hdr-left{display:flex;align-items:center;gap:14px;}
+.logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--green),#0f6e56);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff;}
+.hdr-title{font-size:15px;font-weight:600;}
+.hdr-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.hdr-badge{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(29,158,117,0.15);color:var(--gl);border:1px solid rgba(29,158,117,0.25);font-family:'DM Mono',monospace;}
+
+/* NAV */
+.nav{display:flex;gap:2px;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 40px;overflow-x:auto;}
+.ntab{padding:13px 18px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.ntab:hover{color:var(--text2);}
+.ntab.active{color:var(--text);border-bottom-color:var(--green);}
+
+/* CONTENT */
+.content{padding:28px 40px;max-width:1400px;margin:0 auto;}
+.sec{display:none;}
+.sec.active{display:block;}
+
+/* SECTION HEAD */
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+.sec-tag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.sec-h1{font-size:21px;font-weight:600;}
+.sec-desc{font-size:13px;color:var(--text2);margin-top:3px;}
+
+/* PERIOD TOGGLE */
+.ptoggle{display:flex;gap:4px;background:var(--bg3);padding:3px;border-radius:var(--radius-sm);border:1px solid var(--border);}
+.pbtn{padding:6px 14px;font-size:12px;font-weight:500;border-radius:6px;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.pbtn.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.4);}
+
+/* METRIC CARDS */
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px;}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;}
+.mc-lbl{font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px;}
+.mc-val{font-size:27px;font-weight:600;line-height:1;}
+.mc-sub{font-size:12px;color:var(--text2);margin-top:4px;}
+.mc-g{border-color:rgba(29,158,117,.3);}
+.mc-g .mc-val{color:var(--gl);}
+.mc-r{border-color:rgba(226,75,74,.3);}
+.mc-r .mc-val{color:var(--red);}
+.mc-a{border-color:rgba(239,159,39,.3);}
+.mc-a .mc-val{color:var(--amber);}
+
+/* CHART CARDS */
+.cc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;}
+.cc-title{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:16px;}
+.cw{position:relative;width:100%;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.full{grid-column:1/-1;}
+
+/* ALERT */
+.alert{background:rgba(239,159,39,.07);border:1px solid rgba(239,159,39,.25);border-radius:var(--radius);padding:13px 17px;margin-top:14px;font-size:13px;color:var(--text2);line-height:1.7;}
+.alert strong{color:var(--amber);}
+.alert .g{color:var(--gl);}
+.alert .r{color:var(--red);}
+
+/* FOOTER */
+.footer{text-align:center;padding:18px;font-size:11px;color:var(--text3);border-top:1px solid var(--border);margin-top:36px;font-family:'DM Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="logo">DG</div>
+    <div>
+      <div class="hdr-title">Dashboard de Fechamento — Denza</div>
+      <div class="hdr-sub">CE · RN · PI — Sobral, Juazeiro do Norte, Mossoró, Natal, Teresina · Jan–Jun 2026</div>
+    </div>
+  </div>
+  <div class="hdr-badge">Junho 2026</div>
+</div>
+<div class="nav">
+  <button class="ntab active" onclick="show('brasil',this)">Premium BR</button>
+  <button class="ntab" onclick="show('comp25',this)">Comparativo BR - 25×26</button>
+  <button class="ntab" onclick="show('premium',this)">Premium CE</button>
+  <button class="ntab" onclick="show('compce',this)">Comparativo CE - 25×26</button>
+  <button class="ntab" onclick="show('dznne',this)">Denza N+NE</button>
+  <button class="ntab" onclick="show('denza',this)">Denza BR</button>
+  <button class="ntab" onclick="show('bmw',this)">BMW Análise</button>
+</div>
+<div class="content">
+<div class="sec active" id="sec-brasil">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Análise 4</div>
+      <div class="sec-h1">Mercado Premium — Brasil</div>
+      <div class="sec-desc">Ranking nacional de marcas · comparativo com Ceará</div>
+    </div>
+    <div class="ptoggle">
+      <button class="pbtn" onclick="sp('brasil','jan',this)">Janeiro</button>
+      <button class="pbtn" onclick="sp('brasil','fev',this)">Fevereiro</button>
+      <button class="pbtn" onclick="sp('brasil','mar',this)">Março</button>
+      <button class="pbtn" onclick="sp('brasil','abril',this)">Abril</button>
+      <button class="pbtn" onclick="sp('brasil','maio',this)">Maio</button>
+      <button class="pbtn" onclick="sp('brasil','jun',this)">Junho</button>
+      <button class="pbtn active" onclick="sp('brasil','acum',this)">Acum. Jan–Jun</button>
+    </div>
+  </div>
+  <div class="mcards" id="mc-brasil"></div>
+  <div class="cc full">
+    <div class="cc-title" id="tt-brasil"></div>
+    <div class="cw" style="height:340px"><canvas id="ch-brasil"></canvas></div>
+  </div>
+  <div class="grid2">
+
+
+  </div>
+  <div class="alert">
+    🇧🇷 <strong>Brasil jan–jun 2026 — 22.591 unidades</strong> (Denza incluída como marca premium). BMW domina com 32,0% de share. <strong>Volvo segue em 2º</strong> com 17,6% — posição incomum. Porsche cai para 4º nacional (9,8%), diferente do Ceará onde historicamente lidera. Land Rover tem <span class="r">5,9% no Brasil</span> vs <span class="g">~10,6% no Ceará</span> — a praça cearense performa acima da média nacional para a marca. <strong>Destaque estratégico:</strong> a Denza já <strong>ultrapassa a Land Rover</strong> no ranking nacional acumulado (1.353 vs 1.328 un · 6º vs 7º lugar) — com apenas 5 concessionárias full service no país contra décadas de rede consolidada da concorrente.
+  </div>
+</div>
+<div class="sec" id="sec-comp25">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Análise</div>
+      <div class="sec-h1">Comparativo BR - 25×26</div>
+      <div class="sec-desc">Volume e variação jan–jun · todas as marcas premium</div>
+    </div>
+  </div>
+  <div class="mcards" id="mc-comp25"></div>
+  <div class="grid2">
+    <div class="cc full">
+      <div class="cc-title">Volume acumulado jan–jun por marca — 2025 vs 2026</div>
+      <div class="cw" style="height:300px"><canvas id="ch-c25-acum"></canvas></div>
+    </div>
+    <div class="cc full">
+      <div class="cc-title">Variação % jan–jun 2026 vs 2025 — por marca</div>
+      <div class="cw" style="height:300px"><canvas id="ch-c25-var"></canvas></div>
+    </div>
+  </div>
+  <div class="cc" style="margin-top:14px;">
+    <div class="cc-title">Evolução mensal por marca — 2025 vs 2026 (jan–jun)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+      <div class="cw" style="height:220px"><canvas id="ch-c25-denza"></canvas></div>
+      <div class="cw" style="height:220px"><canvas id="ch-c25-bmw"></canvas></div>
+      <div class="cw" style="height:220px"><canvas id="ch-c25-lr"></canvas></div>
+      <div class="cw" style="height:220px"><canvas id="ch-c25-porsche"></canvas></div>
+      <div class="cw" style="height:220px"><canvas id="ch-c25-volvo"></canvas></div>
+    </div>
+  </div>
+  <div class="cc" style="margin-top:14px;">
+    <div class="cc-title">Tabela completa — acumulado jan–jun</div>
+    <div style="overflow-x:auto">
+      <table id="tbl-comp25" style="width:100%;border-collapse:collapse;font-size:12px;"></table>
+    </div>
+  </div>
+  <div class="alert" style="margin-top:14px;">
+    📉 <strong>Mercado premium nacional recua -5,1% no acumulado jan–jun 2026</strong> (já com a Denza contabilizada como concorrente real — sem ela, a retração das marcas tradicionais seria de -10,8%). Porsche (-21,4%) e Land Rover (-20,8%) lideram as quedas.
+    <br><br>
+    <strong>Leitura que muda a régua:</strong> a "conquista de share" da BMW no comparativo antigo (+2,1pp) era um artefato estatístico de um mercado encolhendo — ao contabilizar a Denza no total, o share da BMW fica <span class="g">praticamente estável (32,14% → 32,15%)</span>. Quem de fato ganhou participação foi a <strong>Denza</strong>, saindo de 4 para 1.353 unidades (<span class="g">0,02% → 6,0% de share</span>, maior movimento absoluto do período) e a <span class="g">Lexus (+0,74pp)</span>. <span class="r">Audi -14,7%</span>.
+  </div>
+</div>
+<div class="sec" id="sec-premium">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Análise 1</div>
+      <div class="sec-h1">Mercado Premium — Ceará</div>
+      <div class="sec-desc">Ranking de marcas por volume de emplacamentos</div>
+    </div>
+    <div class="ptoggle">
+      <button class="pbtn" onclick="sp('premium','jan',this)">Janeiro</button>
+      <button class="pbtn" onclick="sp('premium','fev',this)">Fevereiro</button>
+      <button class="pbtn" onclick="sp('premium','mar',this)">Março</button>
+      <button class="pbtn" onclick="sp('premium','abril',this)">Abril</button>
+      <button class="pbtn" onclick="sp('premium','maio',this)">Maio</button>
+      <button class="pbtn active" onclick="sp('premium','jun',this)">Junho</button>
+      <button class="pbtn" onclick="sp('premium','acum',this)">Acum. Jan–Jun</button>
+    </div>
+  </div>
+  <div class="mcards" id="mc-premium"></div>
+  <div class="cc">
+    <div class="cc-title" id="tt-premium"></div>
+    <div class="cw" style="height:310px"><canvas id="ch-premium"></canvas></div>
+  </div>
+
+  <div class="alert" style="margin-top:14px;">
+    🔵 <strong>Curva de adoção da Denza no Ceará — de zero a líder em três meses.</strong> Sem vendas até março, a marca estreia em <strong>abril com 1 unidade</strong> (8º lugar), salta para <strong>14 em maio — já 3º lugar</strong>, à frente de Mercedes, Land Rover e Volvo — e fecha <strong>junho com 41 unidades, líder isolada do segmento (41,8% de share)</strong>, mais que o dobro da BMW e da Mercedes somadas (15 un. cada). No acumulado jan–jun, soma <strong>56 unidades</strong> em CE — já supera Volvo, Audi e Lexus no período. Progressão 1 → 14 → 41: cada mês multiplicou o anterior por 10-14×, típico de curva de adoção em rede ainda em expansão, não de sazonalidade.
+  </div>
+
+  <!-- Comparativo 2025 vs 2026 -->
+  
+
+</div>
+<div class="sec" id="sec-compce">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Análise</div>
+      <div class="sec-h1">Comparativo Premium Ceará — 2025 × 2026</div>
+      <div class="sec-desc">Volume, market share e variação · jan–jun · marcas premium no Ceará</div>
+    </div>
+  </div>
+
+  <div class="mcards" id="mc-compce"></div>
+
+  <div class="grid2">
+    <div class="cc full">
+      <div class="cc-title">Volume acumulado jan–jun por marca — 2025 vs 2026</div>
+      <div class="cw" style="height:300px"><canvas id="ch-ce-acum"></canvas></div>
+    </div>
+    <div class="cc full">
+      <div class="cc-title">Variação % jan–jun 2026 vs 2025 — por marca</div>
+      <div class="cw" style="height:300px"><canvas id="ch-ce-var"></canvas></div>
+    </div>
+  </div>
+
+  <div class="cc" style="margin-top:14px;">
+    <div class="cc-title">Tabela completa — acumulado jan–jun Ceará</div>
+    <div style="overflow-x:auto">
+      <table id="tbl-compce" style="width:100%;border-collapse:collapse;font-size:12px;"></table>
+    </div>
+  </div>
+
+  <div class="alert" style="margin-top:14px;">
+    📉 <strong>Mercado premium Ceará recua -9,8% no acumulado jan–jun 2026</strong> (409→369 un, considerando o conjunto oficial de marcas FENABRAVE).
+    Porsche (<span class="g">+26,9%</span>) e Land Rover (<span class="g">+9,8%</span>) foram as únicas marcas em crescimento nesse recorte.
+    BMW (<span class="r">-24,3%</span>), Audi (<span class="r">-22,0%</span>) e Lexus (<span class="r">-39,1%</span>) lideraram as quedas.
+    Fevereiro segue o pior mês do mercado total: -28,6% vs 2025 (junho teve -25,0%).
+  </div>
+  <div class="alert" style="margin-top:14px;border-color:rgba(34,184,196,0.4);background:rgba(34,184,196,0.06)">
+    🔵 <strong>Novo contexto — tratando a Denza como marca premium, o cenário se inverte:</strong> com 56 unidades emplacadas em CE no acumulado jan–jun (partindo de base ~nula em 2025), o mercado premium ampliado passa de 409 para <strong>425 unidades — variação de <span class="g">+3,9%</span></strong> em vez do -9,8% oficial. Efeito direto sobre a Land Rover: o share da marca no segmento premium dilui de <strong>12,2% para 10,6%</strong> quando a Denza entra na base de cálculo. Em junho isoladamente, a Denza (41 un) já é a líder isolada do mês, à frente de BMW e Mercedes (15 un cada).
+  </div>
+</div>
+
+<div class="sec" id="sec-dznne">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Denza</div>
+      <div class="sec-h1">Denza — Norte &amp; Nordeste</div>
+      <div class="sec-desc">Volume por estado · Ceará em destaque</div>
+    </div>
+    <div class="ptoggle">
+      <button class="pbtn" onclick="sp('dznne','jan',this)">Janeiro</button>
+      <button class="pbtn" onclick="sp('dznne','fev',this)">Fevereiro</button>
+      <button class="pbtn" onclick="sp('dznne','mar',this)">Março</button>
+      <button class="pbtn" onclick="sp('dznne','abril',this)">Abril</button>
+      <button class="pbtn" onclick="sp('dznne','maio',this)">Maio</button>
+      <button class="pbtn" onclick="sp('dznne','jun',this)">Junho</button>
+      <button class="pbtn active" onclick="sp('dznne','acum',this)">Acum. Jan–Jun</button>
+    </div>
+  </div>
+  <div class="mcards" id="mc-dznne"></div>
+  <div class="cc">
+    <div class="cc-title" id="tt-dznne"></div>
+    <div class="cw" style="height:300px"><canvas id="ch-dznne"></canvas></div>
+  </div>
+  <div class="alert" style="margin-top:14px;border-color:rgba(34,184,196,0.4);background:rgba(34,184,196,0.06)">
+    🔵 <strong>Denza N+NE: 150 unidades no acumulado jan–jun/26</strong> — 11,1% do total nacional da marca (1.353 un). A região começa do zero absoluto (jan–fev sem nenhum registro), dá os primeiros sinais em <strong>março (5 un., estreias em PE/RN/BA/PB)</strong> e <strong>abril (8 un., Ceará estreia)</strong>, e então acelera: <strong>34 un. em maio</strong> (Piauí estreia) e <strong>103 un. em junho</strong> — sozinho, o mês de junho responde por 69% de todo o acumulado da região. Ceará assume a <strong>liderança regional isolada em junho (41 un., à frente de PE com 30)</strong>, mas no acumulado ainda é <strong class="a">vice-líder por apenas 1 unidade (56 vs 57 de Pernambuco)</strong> — a virada deve se confirmar em julho se o ritmo se mantiver. Diferente da Land Rover, a Denza ainda não tem nenhum registro no Norte (AM, PA, RO, TO, AC, AP e RR seguem zerados) nem em Maranhão/Sergipe — presença concentrada em só 7 dos 16 estados N+NE. <strong class="a">RN (Mossoró/Natal) soma 5 un. e PI (Teresina) soma 2 un.</strong> — seus dois mercados fora do Ceará ainda representam apenas 4,7% do N+NE combinado, o maior espaço de crescimento da sua rede nos próximos 90 dias.
+  </div>
+</div>
+
+<div class="sec" id="sec-denza">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Denza</div>
+      <div class="sec-h1">Denza — Emplacamentos Brasil</div>
+      <div class="sec-desc">2025 completo vs 2026 jan–jun · ranking por estado dinâmico por mês</div>
+    </div>
+    <div class="ptoggle">
+      <button class="pbtn" onclick="dzSetPeriod('jan',this)">Janeiro</button>
+      <button class="pbtn" onclick="dzSetPeriod('fev',this)">Fevereiro</button>
+      <button class="pbtn" onclick="dzSetPeriod('mar',this)">Março</button>
+      <button class="pbtn" onclick="dzSetPeriod('abril',this)">Abril</button>
+      <button class="pbtn" onclick="dzSetPeriod('maio',this)">Maio</button>
+      <button class="pbtn" onclick="dzSetPeriod('jun',this)">Junho</button>
+      <button class="pbtn active" onclick="dzSetPeriod('acum',this)">Acum. Jan–Jun</button>
+    </div>
+  </div>
+  <div class="mcards" id="mc-denza"></div>
+  <div class="grid2">
+    <div class="cc full">
+      <div class="cc-title">Evolução mensal — 2025 vs 2026</div>
+      <div class="cw" style="height:260px"><canvas id="ch-dz-ev"></canvas></div>
+    </div>
+    <div class="cc full">
+      <div class="cc-title" id="tt-dz-rank">Ranking por estado — jan–jun 2026</div>
+      <div class="cw" style="height:220px"><canvas id="ch-dz-rank"></canvas></div>
+    </div>
+    <div class="cc full">
+      <div class="cc-title">Volume mensal 2026</div>
+      <div class="cw" style="height:220px"><canvas id="ch-dz-mes"></canvas></div>
+    </div>
+  </div>
+  <div class="alert" style="margin-top:14px;">
+    🚀 <strong>Denza 2026: 1.353 un em jan–jun</strong> — 32,2× o total de 2025 (42 un). Junho: <strong>566 un</strong> (41,8% do acumulado — novo pico mensal). SP+DF+RJ = 70,7%. <span class="a">Ceará: 56 un</span> — 41 delas em junho, já o 7º maior mercado nacional da marca (a 1 un do 6º lugar). No Ceará, tratando a Denza como marca premium, ela já é a <strong>líder isolada de junho no segmento</strong> e a 4ª força no acumulado jan–jun — ver detalhamento nas abas <em>Premium CE</em>, <em>Comparativo CE</em> e <em>BMW Análise</em>.
+  </div>
+</div>
+<div class="sec" id="sec-bmw">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Análise 5</div>
+      <div class="sec-h1">BMW — Queda 2026 vs 2025</div>
+      <div class="sec-desc">Comparativo mensal e acumulado · Ceará</div>
+    </div>
+  </div>
+  <div class="mcards" id="mc-bmw"></div>
+  <div class="cc full">
+    <div class="cc-title">BMW Ceará — volume mensal jan–jun · 2025 vs 2026</div>
+    <div class="cw" style="height:250px"><canvas id="ch-bmw-bar"></canvas></div>
+  </div>
+  <div class="grid2">
+    <div class="cc">
+      <div class="cc-title">Variação % mês a mês · BMW 2026 vs 2025</div>
+      <div class="cw" style="height:240px"><canvas id="ch-bmw-delta"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="cc-title">Acumulado jan–jun · BMW / Porsche / Land Rover Ceará</div>
+      <div class="cw" style="height:240px"><canvas id="ch-bmw-comp"></canvas></div>
+    </div>
+  </div>
+  <div class="alert">
+    ⚠️ <strong>BMW jan–abr: -35,3%</strong> (68→44 un). Maio reverteu com <span class="g">+29,4%</span> (17→22 un), mas <span class="r">junho voltou a cair -31,8%</span> (22→15 un). Acumulado jan–jun: 107→81 un (<span class="r">-24,3%</span>). Abril segue o pior mês individualmente (-47,6%) — pode indicar timing de entrega ou mix de estoque. Em junho, BMW dividiu a liderança do segmento premium CE com a Mercedes (15 un cada, 26,3% de share) — perdeu o 1º lugar isolado que tinha em maio (29,3%).
+  </div>
+  <div class="alert" style="border-color:rgba(34,184,196,0.4);background:rgba(34,184,196,0.06)">
+    🔵 <strong>Com a Denza como premium, a liderança de junho muda de mãos:</strong> os 41 un da Denza no mês superam BMW e Mercedes somadas. Sobre uma base ampliada de 98 un no mês (57 sem Denza + 41), a Denza assume <strong>41,8% de share</strong> isolada, e BMW/Mercedes caem para <strong>15,3% cada</strong> — ante os 26,3% do cenário sem Denza. No acumulado jan–jun, a Denza (56 un) já ultrapassa a própria Land Rover (45 un) em volume, tornando-se a 4ª força do premium CE atrás apenas de Porsche, BMW e Mercedes.
+  </div>
+</div>
+</div>
+<div class="footer">Fonte: FENABRAVE · Dados jan–jun 2026 · Uso interno Denza CE · RN · PI · Jul 2026</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+
+const gc='rgba(255,255,255,0.06)', tc='#5c6070';
+const BC = {
+  BMW:'#378ADD',Porsche:'#E24B4A','Mercedes-Benz':'#7a7470',Mercedes:'#7a7470',
+  'Land Rover':'#1D9E75',Volvo:'#185FA5',Audi:'#EF9F27',Lexus:'#888780',
+  Ferrari:'#C00000','Aston Martin':'#2d6e2a',Tesla:'#CC0000',Maserati:'#1a3a6e',
+  Denza:'#22B8C4'
+};
+const DS = {
+  premium:{
+    jan:  { raw:[['Volvo',10],['BMW',9],['Mercedes',8],['Porsche',8],['Land Rover',6],['Audi',2],['Denza',0],['Lexus',1]], title:'Premium Ceará — janeiro 2026' },
+    fev:  { raw:[['Mercedes',15],['Porsche',13],['Land Rover',12],['BMW',11],['Volvo',3],['Denza',0],['Lexus',1]], title:'Premium Ceará — fevereiro 2026' },
+    mar:  { raw:[['Porsche',21],['Mercedes',16],['BMW',13],['Volvo',10],['Land Rover',9],['Audi',3],['Denza',0],['Lexus',1]], title:'Premium Ceará — março 2026' },
+    abril:{ raw:[['Porsche',18],['BMW',11],['Mercedes',11],['Audi',7],['Volvo',7],['Lexus',6],['Land Rover',5],['Denza',1]], title:'Premium Ceará — abril 2026 (Denza estreia com 1 un.)' },
+    maio: { raw:[['BMW',22],['Porsche',15],['Denza',14],['Mercedes',13],['Land Rover',9],['Volvo',8],['Audi',4],['Lexus',4]], title:'Premium Ceará — maio 2026 (Denza já em 3º lugar)' },
+    jun:  { raw:[['Denza',41],['BMW',15],['Mercedes',15],['Porsche',10],['Audi',6],['Land Rover',4],['Volvo',4],['Lexus',3]], title:'Premium Ceará — junho 2026 (Denza líder isolada)' },
+    acum: { raw:[['Porsche',85],['BMW',81],['Mercedes',78],['Land Rover',45],['Denza',56],['Volvo',42],['Audi',22],['Lexus',16]], title:'Premium Ceará — acumulado jan–jun 2026 (Denza incluída como premium)' }
+  },
+  lr:{
+    jan:  { raw:[['CE',6],['AM',5],['BA',5],['PB',5],['PE',5],['PI',3],['RN',3],['MA',2]], title:'Land Rover N+NE — janeiro 2026' },
+    fev:  { raw:[['CE',12],['PE',10],['BA',6],['AM',5],['PB',3],['PI',3],['RN',3],['AL',2],['TO',2],['MA',1]], title:'Land Rover N+NE — fevereiro 2026' },
+    mar:  { raw:[['PE',13],['CE',9],['AM',7],['BA',7],['MA',5],['PB',5],['PA',4],['PI',3],['TO',2],['RN',1]], title:'Land Rover N+NE — março 2026' },
+    maio: { raw:[['CE',9],['PE',8],['MA',2],['AM',2],['PI',2],['PA',2],['PB',2],['RN',1],['BA',1],['SE',1]], title:'Land Rover N+NE — maio 2026' },
+    abril:{ raw:[['RN',8],['AM',7],['BA',7],['MA',7],['PE',6],['CE',5],['PB',3],['PA',3],['AL',2],['PI',2],['TO',1]], title:'Land Rover N+NE — abril 2026' },
+    jun:  { raw:[['BA',4],['CE',4],['PE',4],['RN',3],['AM',3],['RR',2],['PB',2],['MA',1],['PA',1],['TO',1]], title:'Land Rover N+NE — junho 2026' },
+    acum: { raw:[['PE',46],['CE',45],['BA',30],['AM',29],['PB',20],['RN',19],['MA',18],['PI',13],['PA',11],['TO',6],['AL',4],['RR',2],['SE',1]], title:'Land Rover N+NE — acumulado jan–jun 2026' }
+  },
+  dznne:{
+    // Denza N+NE — dado real, fonte: ranking nacional por estado (aba Denza BR), filtrado aos estados N+NE.
+    jan:  { raw:[['PE',0],['CE',0],['AL',0],['RN',0],['BA',0],['PI',0],['PB',0]], title:'Denza N+NE — janeiro 2026 (sem operação na região)' },
+    fev:  { raw:[['PE',0],['CE',0],['AL',0],['RN',0],['BA',0],['PI',0],['PB',0]], title:'Denza N+NE — fevereiro 2026 (sem operação na região)' },
+    mar:  { raw:[['PE',2],['CE',0],['AL',0],['RN',1],['BA',1],['PI',0],['PB',1]], title:'Denza N+NE — março 2026 (estreia em PE, RN, BA e PB)' },
+    abril:{ raw:[['PE',7],['CE',1],['AL',0],['RN',0],['BA',0],['PI',0],['PB',0]], title:'Denza N+NE — abril 2026 (Ceará estreia)' },
+    maio: { raw:[['PE',18],['CE',14],['AL',0],['RN',1],['BA',0],['PI',1],['PB',0]], title:'Denza N+NE — maio 2026 (Piauí estreia)' },
+    jun:  { raw:[['PE',30],['CE',41],['AL',27],['RN',3],['BA',1],['PI',1],['PB',0]], title:'Denza N+NE — junho 2026 (Ceará lidera a região)' },
+    acum: { raw:[['PE',57],['CE',56],['AL',27],['RN',5],['BA',2],['PI',2],['PB',1]], title:'Denza N+NE — acumulado jan–jun 2026' }
+  },
+  brasil:{
+    acum: { raw:[['BMW',7240],['Volvo',3978],['Mercedes-Benz',3673],['Porsche',2209],['Audi',2039],['Denza',1353],['Land Rover',1328],['Lexus',695],['Ferrari',56],['Aston Martin',15],['Tesla',3],['Maserati',2]], title:'Premium Brasil — acumulado jan–jun 2026 (Denza incluída como premium)' },
+    jan:  { raw:[['BMW',959],['Volvo',718],['Mercedes-Benz',501],['Porsche',358],['Audi',323],['Land Rover',177],['Denza',130],['Lexus',112],['Ferrari',8],['Aston Martin',4],['Tesla',1]], title:'Premium Brasil — janeiro 2026' },
+    fev:  { raw:[['BMW',1103],['Mercedes-Benz',538],['Volvo',393],['Porsche',342],['Audi',242],['Land Rover',188],['Denza',124],['Lexus',91],['Ferrari',7]], title:'Premium Brasil — fevereiro 2026' },
+    mar:  { raw:[['BMW',1452],['Volvo',819],['Mercedes-Benz',719],['Porsche',520],['Audi',488],['Land Rover',357],['Denza',112],['Lexus',112],['Ferrari',12],['Aston Martin',4],['Tesla',1]], title:'Premium Brasil — março 2026' },
+    abril:{ raw:[['BMW',1166],['Volvo',759],['Mercedes-Benz',698],['Porsche',341],['Audi',293],['Land Rover',238],['Denza',88],['Lexus',116],['Ferrari',12],['Aston Martin',1]], title:'Premium Brasil — abril 2026' },
+    maio: { raw:[['BMW',1234],['Volvo',643],['Mercedes-Benz',579],['Denza',333],['Porsche',335],['Audi',289],['Land Rover',197],['Lexus',119],['Ferrari',5],['Maserati',1]], title:'Premium Brasil — maio 2026' },
+    jun:  { raw:[['BMW',1326],['Denza',566],['Volvo',646],['Mercedes-Benz',638],['Audi',404],['Porsche',313],['Land Rover',175],['Lexus',145],['Ferrari',12],['Aston Martin',6],['Tesla',1],['Maserati',1]], title:'Premium Brasil — junho 2026 (Denza líder premium em SP/SC/MG no mês)' }
+  }
+};
+
+// calcula totais
+Object.keys(DS).forEach(s=>Object.keys(DS[s]).forEach(p=>{
+  DS[s][p].total = DS[s][p].raw.reduce((a,x)=>a+x[1],0);
+}));
+const ST = { premium:'jun', lr:'jun', brasil:'acum', dznne:'acum' };
+const CH = {};
+
+function renderCards(section) {
+  const d = DS[section][ST[section]];
+  const sorted = [...d.raw].sort((a,b)=>b[1]-a[1]);
+  const el = document.getElementById('mc-'+section);
+  let html = '';
+
+  if (section==='premium') {
+    const dz = d.raw.find(x=>x[0]==='Denza')||['Denza',0];
+    const ldr = sorted[0];
+    const dzRankRaw = sorted.findIndex(x=>x[0]==='Denza');
+    const dzRank = dzRankRaw>=0 ? dzRankRaw+1 : null;
+    const isLeader = ldr[0]==='Denza';
+    const runnerUp = sorted[1]||['—',0];
+    const gap = isLeader ? (ldr[1]-runnerUp[1]) : (ldr[1]-dz[1]);
+    html = `
+      <div class="mc"><div class="mc-lbl">Total Premium CE</div><div class="mc-val">${d.total}</div><div class="mc-sub">unidades</div></div>
+      <div class="mc mc-g"><div class="mc-lbl">Denza CE</div><div class="mc-val">${dz[1]}</div><div class="mc-sub">${dz[1]>0?(dz[1]/d.total*100).toFixed(1)+'% share · '+dzRank+'º':'pré-lançamento · sem vendas no mês'}</div></div>
+      <div class="mc"><div class="mc-lbl">Líder</div><div class="mc-val">${ldr[0]}</div><div class="mc-sub">${ldr[1]} un · ${(ldr[1]/d.total*100).toFixed(1)}%</div></div>
+      <div class="mc ${isLeader?'mc-g':'mc-r'}"><div class="mc-lbl">Denza vs Líder</div><div class="mc-val">${isLeader?'+':'-'}${gap}</div><div class="mc-sub">${isLeader?'Denza lidera · vantagem sobre '+runnerUp[0]:'unidades para alcançar a liderança'}</div></div>`;
+  } else if (section==='brasil') {
+    const dz = d.raw.find(x=>x[0]==='Denza')||['Denza',0];
+    const ldr = sorted[0];
+    const dzRank = sorted.findIndex(x=>x[0]==='Denza')+1;
+    const isLeader = ldr[0]==='Denza';
+    const runnerUp = sorted[1]||['—',0];
+    const gap = isLeader ? (ldr[1]-runnerUp[1]) : (ldr[1]-dz[1]);
+    html = `
+      <div class="mc"><div class="mc-lbl">Total Premium BR</div><div class="mc-val">${d.total.toLocaleString('pt-BR')}</div><div class="mc-sub">unidades · Denza incluída</div></div>
+      <div class="mc mc-g"><div class="mc-lbl">Denza BR</div><div class="mc-val">${dz[1].toLocaleString('pt-BR')}</div><div class="mc-sub">${(dz[1]/d.total*100).toFixed(1)}% share · ${dzRank}º nacional</div></div>
+      <div class="mc"><div class="mc-lbl">Líder Nacional</div><div class="mc-val">${ldr[0]}</div><div class="mc-sub">${ldr[1].toLocaleString('pt-BR')} un · ${(ldr[1]/d.total*100).toFixed(1)}%</div></div>
+      <div class="mc ${isLeader?'mc-g':'mc-r'}"><div class="mc-lbl">Denza vs Líder</div><div class="mc-val">${isLeader?'+':'-'}${gap.toLocaleString('pt-BR')}</div><div class="mc-sub">${isLeader?'Denza lidera · vantagem sobre '+runnerUp[0]:'unidades para alcançar a liderança'}</div></div>`;
+  } else {
+    const ce = d.raw.find(x=>x[0]==='CE')||['CE',0];
+    const hasVol = d.total>0;
+    const ldr = hasVol ? sorted[0] : ['—',0];
+    const rank = sorted.findIndex(x=>x[0]==='CE')+1;
+    const lbl = section==='lr'?'Land Rover':'Denza';
+    const estadosAtivos = d.raw.filter(x=>x[1]>0).length;
+    html = `
+      <div class="mc"><div class="mc-lbl">Total N+NE</div><div class="mc-val">${d.total}</div><div class="mc-sub">unidades ${lbl}</div></div>
+      <div class="mc mc-g"><div class="mc-lbl">Ceará</div><div class="mc-val">${ce[1]}</div><div class="mc-sub">${hasVol?(ce[1]/d.total*100).toFixed(1)+'% da região · '+rank+'º':'sem operação no mês'}</div></div>
+      <div class="mc"><div class="mc-lbl">Líder Regional</div><div class="mc-val">${ldr[0]}</div><div class="mc-sub">${hasVol?ldr[1]+' un · '+(ldr[1]/d.total*100).toFixed(1)+'%':'—'}</div></div>
+      <div class="mc"><div class="mc-lbl">Estados Ativos</div><div class="mc-val">${estadosAtivos}</div><div class="mc-sub">de 7 com emplacamento</div></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderBarH(section) {
+  const d = DS[section][ST[section]];
+  const sorted = [...d.raw].sort((a,b)=>b[1]-a[1]);
+  const labels = sorted.map(x=>x[0]);
+  const vals   = sorted.map(x=>x[1]);
+  const total  = d.total;
+  const isBR   = section==='brasil';
+
+  let colors;
+  if (section==='premium'||section==='brasil') colors = labels.map(l=>BC[l]||'#888780');
+  else if (section==='lr') colors = labels.map(l=>l==='CE'?'#E24B4A':'#1D9E75');
+  else colors = labels.map(l=>l==='CE'?'#E24B4A':'#22B8C4');
+
+  if (CH['ch-'+section]) {
+    document.getElementById('tt-'+section).textContent = d.title;
+    CH['ch-'+section].data.labels = labels;
+    CH['ch-'+section].data.datasets[0].data = vals;
+    CH['ch-'+section].data.datasets[0].backgroundColor = colors;
+    CH['ch-'+section]._total = total;
+    CH['ch-'+section].update('active');
+    return;
+  }
+
+  document.getElementById('tt-'+section).textContent = d.title;
+  const ctx = document.getElementById('ch-'+section).getContext('2d');
+  const chart = new Chart(ctx,{
+    type:'bar',
+    data:{ labels, datasets:[{ data:vals, backgroundColor:colors, borderRadius:5, borderSkipped:false }] },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#1a1d27',titleColor:'#e8eaf0',bodyColor:'#9196a8',
+          borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10,
+          callbacks:{label:c=>`  ${isBR?c.raw.toLocaleString('pt-BR'):c.raw} un  (${(c.raw/total*100).toFixed(1)}%)`}
+        }
+      },
+      scales:{
+        x:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>isBR?v.toLocaleString('pt-BR'):v}},
+        y:{grid:{display:false},ticks:{color:'#9196a8',font:{size:12,weight:'500'}}}
+      },
+      layout:{padding:{right:100}},
+      animation:{duration:300}
+    },
+    plugins:[{
+      id:'vl',
+      afterDatasetsDraw(chart){
+        const {ctx:c} = chart;
+        const t = chart._total || total;
+        chart.data.datasets[0].data.forEach((val,i)=>{
+          const bar = chart.getDatasetMeta(0).data[i];
+          const pct = (val/t*100).toFixed(1);
+          const disp = isBR ? val.toLocaleString('pt-BR') : val;
+          c.save(); c.fillStyle='#9196a8'; c.font='500 11px DM Mono,monospace';
+          c.textAlign='left'; c.fillText(`${disp}  ${pct}%`, bar.x+8, bar.y+4); c.restore();
+        });
+      }
+    }]
+  });
+  chart._total = total;
+  CH['ch-'+section] = chart;
+}
+
+function initBrasilExtra() {
+  // Share LR Brasil vs Ceará
+  
+
+  // Evolução top 6
+  const m6 = ['BMW','Volvo','Mercedes-Benz','Porsche','Audi','Land Rover'];
+  const c6 = m6.map(m=>BC[m]||'#888');
+  const getLR = (p,m) => DS.brasil[p].raw.find(x=>x[0]===m)?.[1]||0;
+  
+}
+
+function initBMW() {
+  const m25=[15,19,13,21,17,22], m26=[11,13,9,11,22,15];
+  const meses=['Jan','Fev','Mar','Abr','Mai','Jun'];
+  const a25=m25.reduce((a,b)=>a+b,0), a26=m26.reduce((a,b)=>a+b,0);
+  const dp=(a26-a25)/a25*100;
+  const junDp=((m26[5]-m25[5])/m25[5]*100).toFixed(1);
+
+  document.getElementById('mc-bmw').innerHTML=`
+    <div class="mc"><div class="mc-lbl">Acum Jan–Jun 2025</div><div class="mc-val">${a25}</div><div class="mc-sub">unidades</div></div>
+    <div class="mc mc-r"><div class="mc-lbl">Acum Jan–Jun 2026</div><div class="mc-val">${a26}</div><div class="mc-sub">${dp.toFixed(1)}% vs 2025</div></div>
+    <div class="mc mc-r"><div class="mc-lbl">Junho 2026 vs 2025</div><div class="mc-val">${m26[5]} × ${m25[5]}</div><div class="mc-sub">${junDp}%</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Maio 2026</div><div class="mc-val">+29%</div><div class="mc-sub">Reversão: 17→22 un</div></div>`;
+
+  // Comparativo mensal
+  new Chart(document.getElementById('ch-bmw-bar'),{
+    type:'bar',
+    data:{labels:meses,datasets:[
+      {label:'2025',data:m25,backgroundColor:'rgba(128,128,128,0.3)',borderRadius:4,borderSkipped:false},
+      {label:'2026',data:m26,backgroundColor:m26.map((v,i)=>v>=m25[i]?'rgba(29,158,117,0.75)':'rgba(226,75,74,0.75)'),borderRadius:4,borderSkipped:false}
+    ]},
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11},boxWidth:12,padding:10}},tooltip:{mode:'index'}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:12}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},
+      layout:{padding:{top:24}}
+    },
+    plugins:[{id:'lbl',afterDatasetsDraw(chart){
+      const {ctx:c}=chart;
+      chart.data.datasets.forEach((ds,di)=>{
+        ds.data.forEach((v,i)=>{
+          const bar=chart.getDatasetMeta(di).data[i];
+          c.save(); c.fillStyle='#9196a8'; c.font='500 12px DM Sans';
+          c.textAlign='center'; c.fillText(v,bar.x,bar.y-14); c.restore();
+        });
+      });
+    }}]
+  });
+
+  // Delta %
+  const deltas=m25.map((v25,i)=>parseFloat(((m26[i]-v25)/v25*100).toFixed(1)));
+  new Chart(document.getElementById('ch-bmw-delta'),{
+    type:'bar',
+    data:{labels:meses,datasets:[{
+      label:'Var.% 2026 vs 2025',data:deltas,borderRadius:4,borderSkipped:false,
+      backgroundColor:deltas.map(v=>v>=0?'rgba(29,158,117,0.75)':'rgba(226,75,74,0.75)')
+    }]},
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw}%`}}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:12}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'}}},
+      layout:{padding:{top:24}}
+    },
+    plugins:[{id:'lbl',afterDatasetsDraw(chart){
+      const {ctx:c}=chart;
+      chart.data.datasets[0].data.forEach((v,i)=>{
+        const bar=chart.getDatasetMeta(0).data[i];
+        c.save(); c.fillStyle='#9196a8'; c.font='500 11px DM Sans'; c.textAlign='center';
+        c.fillText((v>0?'+':'')+v+'%',bar.x,v>=0?bar.y-14:bar.y+16); c.restore();
+      });
+    }}]
+  });
+
+  // Comp acum jan-mai
+  new Chart(document.getElementById('ch-bmw-comp'),{
+    type:'bar',
+    data:{
+      labels:['BMW','Porsche','Land Rover','Denza'],
+      datasets:[
+        {label:'Jan–Jun 2025',data:[107,67,41,0],backgroundColor:'rgba(128,128,128,0.3)',borderRadius:4,borderSkipped:false},
+        {label:'Jan–Jun 2026',data:[81,85,45,56],backgroundColor:['#378ADDaa','#E24B4Aaa','#1D9E75aa','#22B8C4aa'],borderRadius:4,borderSkipped:false}
+      ]
+    },
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11},boxWidth:12,padding:10}},tooltip:{mode:'index'}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},
+      layout:{padding:{top:24}}
+    },
+    plugins:[{
+      id:'bmpCompLbl',
+      afterDatasetsDraw(chart){
+        const {ctx}=chart;
+        chart.data.datasets.forEach((ds,di)=>{
+          ds.data.forEach((v,i)=>{
+            const bar=chart.getDatasetMeta(di).data[i];
+            ctx.save();
+            ctx.fillStyle=di===0?'#9196a8':'#e8eaf0';
+            ctx.font='600 11px DM Sans,sans-serif';
+            ctx.textAlign='center';
+            ctx.fillText(v, bar.x, bar.y-14);
+            ctx.restore();
+          });
+        });
+      }
+    }]
+  });
+}
+
+function initProj() {
+  const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const lr25=[7,9,5,11,6,3,8,10,7,10,2,5];
+  const real26=[9,12,6,5,9,null,null,null,null,null,null,null];
+  const proj26=[null,null,null,null,null,7.4,10.6,9.9,10.3,11.4,6.5,10.9];
+  const totAnuais=[677,818,899,968], lrTotais=[84,129,120,83];
+  const mktProj=1070;
+
+  document.getElementById('mc-proj').innerHTML=`
+    <div class="mc mc-g"><div class="mc-lbl">Real Jan–Mai 2026</div><div class="mc-val">41</div><div class="mc-sub">+3 un vs jan–mai 2025</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Meta +15% (2026)</div><div class="mc-val">95 un</div><div class="mc-sub">83 un × 1,15 = 95 unidades</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Restante p/ Meta</div><div class="mc-val">54</div><div class="mc-sub">unidades necessárias jun–dez</div></div>
+    <div class="mc mc-g"><div class="mc-lbl">Ritmo Médio Necessário</div><div class="mc-val">7,7</div><div class="mc-sub">un/mês em jun–dez para bater meta</div></div>`;
+
+  // Mensal
+  const meta26=[null,null,null,null,null,5.9,8.6,8.0,8.3,9.2,5.3,8.8];
+  new Chart(document.getElementById('ch-proj-mensal'),{
+    type:'bar',
+    data:{labels:MESES,datasets:[
+      {label:'2025 (real)',data:lr25,backgroundColor:'rgba(128,128,128,0.2)',borderRadius:4,borderSkipped:false,order:4},
+      {label:'2026 Real',data:real26,backgroundColor:'#1D9E75cc',borderRadius:4,borderSkipped:false,order:3},
+      {label:'Meta +15% (95 un)',data:meta26,backgroundColor:'rgba(226,75,74,0.65)',borderColor:'#E24B4A',borderWidth:1,borderRadius:4,borderSkipped:false,order:1}
+    ]},
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11},boxWidth:12,padding:10}},tooltip:{mode:'index'}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}}
+    }
+  });
+
+  // Anual
+  new Chart(document.getElementById('ch-proj-anual'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026\nMeta','2026\nOtim.'],
+      datasets:[{
+        data:[84,129,120,83,95,130],
+        backgroundColor:['rgba(128,128,128,0.3)','rgba(128,128,128,0.3)','rgba(128,128,128,0.3)','rgba(226,75,74,0.5)','rgba(226,75,74,0.75)','rgba(29,158,117,0.65)'],
+        borderRadius:6,borderSkipped:false
+      }]
+    },
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} unidades`}}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},
+      layout:{padding:{top:24}}
+    },
+    plugins:[{id:'lbl',afterDatasetsDraw(chart){
+      const {ctx:c}=chart;
+      chart.data.datasets[0].data.forEach((v,i)=>{
+        const bar=chart.getDatasetMeta(0).data[i];
+        c.save(); c.fillStyle='#e8eaf0'; c.font='600 12px DM Sans';
+        c.textAlign='center'; c.fillText(v,bar.x,bar.y-14); c.restore();
+      });
+    }}]
+  });
+
+  // Share histórico + projeção
+  const shareHist=lrTotais.map((v,i)=>parseFloat((v/totAnuais[i]*100).toFixed(1)));
+  new Chart(document.getElementById('ch-proj-share'),{
+    type:'line',
+    data:{
+      labels:['2022','2023','2024','2025','Pessim.','Meta +15%','Otim.'],
+      datasets:[
+        {label:'Share histórico',data:[...shareHist,null,null,null],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.1)',pointBackgroundColor:'#1D9E75',tension:0.3,fill:true,pointRadius:6,borderWidth:2},
+        {label:'Projeções 2026',data:[null,null,null,null,
+          parseFloat((82/mktProj*100).toFixed(1)),
+          parseFloat((95/mktProj*100).toFixed(1)),
+          parseFloat((130/mktProj*100).toFixed(1))],
+          borderColor:'#EF9F27',backgroundColor:'transparent',
+          pointBackgroundColor:['#E24B4A','#EF9F27','#2ec99a'],
+          pointRadius:8,pointStyle:'rectRot',borderWidth:0,showLine:false}
+      ]
+    },
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11},boxWidth:12,padding:10}},tooltip:{callbacks:{label:c=>` ${c.raw}%`}}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'},min:0}}
+    }
+  });
+}
+
+function initComparativo() {
+  const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const D25   = [48,77,64,73,71,76,84,82,96,100,84,113];
+  const D26R  = [44,55,73,65,75,null,null,null,null,null,null,null];
+
+  // Cards
+  const acum25 = D25.slice(0,5).reduce((a,b)=>a+b,0);
+  const acum26 = D26R.slice(0,5).reduce((a,b)=>a+(b||0),0);
+  const delta  = acum26 - acum25;
+  const pct    = (delta/acum25*100).toFixed(1);
+  const melhor = {m:'Mai',v:75,p:'+5,6%'};
+  const pior   = {m:'Fev',v:55,p:'-28,6%'};
+
+  document.getElementById('mc-comp').innerHTML = `
+    <div class="mc"><div class="mc-lbl">Acum. Jan–Mai 2025</div><div class="mc-val">${acum25}</div><div class="mc-sub">unidades</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Acum. Jan–Mai 2026</div><div class="mc-val">${acum26}</div><div class="mc-sub">unidades realizadas</div></div>
+    <div class="mc mc-r"><div class="mc-lbl">Variação Acumulada</div><div class="mc-val">${delta}</div><div class="mc-sub">${pct}% vs jan–mai 2025</div></div>
+    <div class="mc mc-g"><div class="mc-lbl">Melhor Mês 2026</div><div class="mc-val">${melhor.m}</div><div class="mc-sub">${melhor.v} un · ${melhor.p} vs 2025</div></div>
+    <div class="mc mc-r"><div class="mc-lbl">Pior Mês 2026</div><div class="mc-val">${pior.m}</div><div class="mc-sub">${pior.v} un · ${pior.p} vs 2025</div></div>`;
+
+  // Gráfico principal
+  new Chart(document.getElementById('ch-comp-main'),{
+    type:'bar',
+    data:{
+      labels:MESES,
+      datasets:[
+        {
+          label:'2025 (total)',
+          data:D25,
+          backgroundColor:'rgba(128,128,128,0.22)',
+          borderColor:'rgba(128,128,128,0.35)',
+          borderWidth:1,
+          borderRadius:4,
+          borderSkipped:false,
+          order:2
+        },
+        {
+          label:'2026 Realizado',
+          data:D26R,
+          backgroundColor:D26R.map((v,i)=>{
+            if(v===null) return 'transparent';
+            return v>=D25[i]?'rgba(29,158,117,0.78)':'rgba(239,159,39,0.78)';
+          }),
+          borderRadius:4,
+          borderSkipped:false,
+          order:1
+        }
+      ]
+    },
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11,family:'DM Sans'},boxWidth:12,padding:10}},
+        tooltip:{
+          mode:'index',
+          callbacks:{
+            label:ctx=>{if(ctx.raw===null)return null;return ` ${ctx.dataset.label}: ${ctx.raw} un`;},
+            afterBody:(items)=>{
+              const i=items[0]?.dataIndex;
+              if(i===undefined||i>=5) return [];
+              const d=D26R[i]-D25[i];
+              const p=(d/D25[i]*100).toFixed(1);
+              return [`Variação: ${d>0?'+':''}${d} un (${d>0?'+':''}${p}%)`];
+            }
+          }
+        }
+      },
+      scales:{
+        x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},
+        y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}
+      },
+      layout:{padding:{top:24}}
+    },
+    plugins:[{
+      id:'compLbl',
+      afterDatasetsDraw(chart){
+        const {ctx}=chart;
+        chart.data.datasets[1].data.forEach((v,i)=>{
+          if(v===null) return;
+          const bar=chart.getDatasetMeta(1).data[i];
+          ctx.save();
+          ctx.fillStyle='#e8eaf0';
+          ctx.font='600 11px DM Sans,sans-serif';
+          ctx.textAlign='center';
+          ctx.fillText(v,bar.x,bar.y-14);
+          ctx.restore();
+        });
+      }
+    }]
+  });
+
+  // Gráfico variação %
+  const deltas=D26R.slice(0,5).map((v,i)=>v!==null?parseFloat(((v-D25[i])/D25[i]*100).toFixed(1)):null);
+  new Chart(document.getElementById('ch-comp-delta'),{
+    type:'bar',
+    data:{
+      labels:MESES.slice(0,5),
+      datasets:[{
+        label:'Var.% 2026 vs 2025',
+        data:deltas,
+        backgroundColor:deltas.map(v=>v>=0?'rgba(29,158,117,0.75)':'rgba(226,75,74,0.75)'),
+        borderRadius:5,borderSkipped:false
+      }]
+    },
+    options:{
+      clip:false,
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw}%`}}},
+      scales:{
+        x:{grid:{color:gc},ticks:{color:tc,font:{size:12}}},
+        y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'},
+           afterDataLimits(axis){axis.min=Math.min(axis.min,-35);axis.max=Math.max(axis.max,20);}}
+      },
+      layout:{padding:{top:24}}
+    },
+    plugins:[{
+      id:'deltaLbl',
+      afterDatasetsDraw(chart){
+        const {ctx}=chart;
+        chart.data.datasets[0].data.forEach((v,i)=>{
+          if(v===null) return;
+          const bar=chart.getDatasetMeta(0).data[i];
+          ctx.save();
+          ctx.fillStyle=v>=0?'#2ec99a':'#E24B4A';
+          ctx.font='600 11px DM Sans,sans-serif';
+          ctx.textAlign='center';
+          ctx.fillText((v>0?'+':'')+v+'%',bar.x,v>=0?bar.y-14:bar.y+18);
+          ctx.restore();
+        });
+      }
+    }]
+  });
+}
+
+function initComp25() {
+  const MARCAS   = ['Denza','BMW','Volvo','Mercedes','Porsche','Audi','Land Rover','Lexus'];
+  const CORES    = ['#22B8C4','#378ADD','#185FA5','#7a7470','#E24B4A','#EF9F27','#1D9E75','#888780'];
+  const M25 = {
+    Denza:   [3,0,0,0,1,0],
+    BMW:     [1210,1089,1188,1399,1443,1299],
+    Volvo:   [656,734,707,792,790,796],
+    Mercedes:[558,654,579,754,827,816],
+    Porsche: [458,402,558,468,456,469],
+    Audi:    [406,409,512,398,329,337],
+    LR:      [312,265,320,284,234,266],
+    Lexus:   [91,78,89,104,98,97],
+  };
+  const M26 = {
+    Denza:   [130,124,112,88,333,566],
+    BMW:     [959,1103,1452,1166,1234,1326],
+    Volvo:   [718,393,819,759,643,646],
+    Mercedes:[501,538,719,698,579,638],
+    Porsche: [358,342,520,341,335,313],
+    Audi:    [323,242,488,293,289,404],
+    LR:      [177,188,357,238,197,175],
+    Lexus:   [112,91,112,116,119,145],
+  };
+  const AC25 = MARCAS.map(m=>M25[m==='Land Rover'?'LR':m].reduce((a,b)=>a+b,0));
+  const AC26 = MARCAS.map(m=>M26[m==='Land Rover'?'LR':m].reduce((a,b)=>a+b,0));
+  const T25      = AC25.reduce((a,b)=>a+b,0);
+  const T26      = AC26.reduce((a,b)=>a+b,0);
+  const MESES5   = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+
+  // Cards
+  const dt=T26-T25, dp=(dt/T25*100).toFixed(1);
+  const dzI=MARCAS.indexOf('Denza');
+  const dzDt=AC26[dzI]-AC25[dzI], dzDp=(dzDt/AC25[dzI]*100).toFixed(0);
+  const dzS25=(AC25[dzI]/T25*100).toFixed(2), dzS26=(AC26[dzI]/T26*100).toFixed(1);
+  const ldrIdx = AC26.indexOf(Math.max(...AC26));
+  document.getElementById('mc-comp25').innerHTML = `
+    <div class="mc"><div class="mc-lbl">Total Premium BR 2025</div><div class="mc-val">${T25.toLocaleString('pt-BR')}</div><div class="mc-sub">jan–jun</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Total Premium BR 2026</div><div class="mc-val">${T26.toLocaleString('pt-BR')}</div><div class="mc-sub">jan–jun</div></div>
+    <div class="mc mc-r"><div class="mc-lbl">Variação do Mercado</div><div class="mc-val">${dp}%</div><div class="mc-sub">${dt.toLocaleString('pt-BR')} unidades</div></div>
+    <div class="mc mc-g"><div class="mc-lbl">Denza 2025</div><div class="mc-val">${AC25[dzI]}</div><div class="mc-sub">jan–jun · ${dzS25}% share · pré-lançamento</div></div>
+    <div class="mc mc-g"><div class="mc-lbl">Denza 2026</div><div class="mc-val">${AC26[dzI].toLocaleString('pt-BR')}</div><div class="mc-sub">+${parseInt(dzDp).toLocaleString('pt-BR')}% · ${dzS26}% share (base 2025 mínima)</div></div>
+    <div class="mc"><div class="mc-lbl">Líder Nacional 2026</div><div class="mc-val">${MARCAS[ldrIdx]}</div><div class="mc-sub">${AC26[ldrIdx].toLocaleString('pt-BR')} un · ${(AC26[ldrIdx]/T26*100).toFixed(1)}%</div></div>`;
+
+  // Gráfico acumulado agrupado
+  new Chart(document.getElementById('ch-c25-acum'),{
+    type:'bar',
+    data:{labels:MARCAS,datasets:[
+      {label:'Jan–Mai 2025',data:AC25,backgroundColor:CORES.map(c=>c+'44'),borderRadius:4,borderSkipped:false},
+      {label:'Jan–Mai 2026',data:AC26,backgroundColor:CORES.map(c=>c+'cc'),borderRadius:4,borderSkipped:false}
+    ]},
+    options:{
+      clip:false,responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11,family:'DM Sans'},boxWidth:12,padding:10}},
+        tooltip:{mode:'index'}
+      },
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},
+      layout:{padding:{top:28}}
+    },
+    plugins:[{id:'c25acumLbl',afterDatasetsDraw(chart){
+      const {ctx}=chart;
+      chart.data.datasets.forEach((ds,di)=>{
+        ds.data.forEach((v,i)=>{
+          const bar=chart.getDatasetMeta(di).data[i];
+          ctx.save(); ctx.fillStyle=di===0?'#9196a8':'#eceef3';
+          ctx.font='600 10px DM Sans'; ctx.textAlign='center';
+          ctx.fillText(v.toLocaleString('pt-BR'),bar.x,bar.y-14); ctx.restore();
+        });
+      });
+    }}]
+  });
+
+  // Variação % (sem Lexus e sem Denza — crescimento da Denza distorceria a escala)
+  const idxV25 = MARCAS.map((m,i)=>i).filter(i=>MARCAS[i]!=='Lexus'&&MARCAS[i]!=='Denza');
+  const MARCAS_V25 = idxV25.map(i=>MARCAS[i]);
+  const VARS = idxV25.map(i=>parseFloat(((AC26[i]-AC25[i])/AC25[i]*100).toFixed(1)));
+  new Chart(document.getElementById('ch-c25-var'),{
+    type:'bar',
+    data:{labels:MARCAS_V25,datasets:[{
+      data:VARS,
+      backgroundColor:VARS.map(v=>v>=0?'rgba(29,158,117,0.75)':'rgba(226,75,74,0.75)'),
+      borderRadius:5,borderSkipped:false
+    }]},
+    options:{
+      clip:false,indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw}%`}}},
+      scales:{
+        x:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'}},
+        y:{grid:{display:false},ticks:{color:'#9196a8',font:{size:12,weight:'500'}}}
+      },
+      layout:{padding:{right:60}}
+    },
+    plugins:[{id:'c25varLbl',afterDatasetsDraw(chart){
+      const {ctx}=chart;
+      chart.data.datasets[0].data.forEach((v,i)=>{
+        const bar=chart.getDatasetMeta(0).data[i];
+        ctx.save(); ctx.fillStyle=v>=0?'#2ec99a':'#E24B4A';
+        ctx.font='700 11px DM Mono,monospace'; ctx.textAlign='left';
+        ctx.fillStyle = v>=0 ? '#2ec99a' : '#FFFFFF';
+        ctx.fillText((v>0?'+':'')+v+'%',bar.x+8,bar.y+4); ctx.restore();
+      });
+    }}]
+  });
+
+  // Share
+  const S25=AC25.map(v=>(v/T25*100).toFixed(1));
+  const S26=AC26.map(v=>(v/T26*100).toFixed(1));
+  new Chart(document.getElementById('ch-c25-share'),{
+    type:'bar',
+    data:{labels:MARCAS,datasets:[
+      {label:'Share 2025 (%)',data:S25,backgroundColor:CORES.map(c=>c+'44'),borderRadius:4,borderSkipped:false},
+      {label:'Share 2026 (%)',data:S26,backgroundColor:CORES.map(c=>c+'cc'),borderRadius:4,borderSkipped:false}
+    ]},
+    options:{
+      clip:false,responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11,family:'DM Sans'},boxWidth:12,padding:10}},
+        tooltip:{mode:'index',callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}%`}}
+      },
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'},min:0}},
+      layout:{padding:{top:24}}
+    },
+    plugins:[{id:'c25shareLbl',afterDatasetsDraw(chart){
+      const {ctx}=chart;
+      chart.data.datasets[1].data.forEach((v,i)=>{
+        const bar=chart.getDatasetMeta(1).data[i];
+        ctx.save(); ctx.fillStyle='#eceef3'; ctx.font='600 10px DM Sans';
+        ctx.textAlign='center'; ctx.fillText(v+'%',bar.x,bar.y-14); ctx.restore();
+      });
+    }}]
+  });
+
+  // Mensais individuais
+  function buildM(cid, key, color) {
+    const v25=M25[key], v26=M26[key];
+    new Chart(document.getElementById(cid),{
+      type:'bar',
+      data:{labels:MESES5,datasets:[
+        {label:'2025',data:v25,backgroundColor:'rgba(128,128,128,0.25)',borderRadius:4,borderSkipped:false,order:2},
+        {label:'2026',data:v26,backgroundColor:v26.map((v,i)=>v>=v25[i]?color+'cc':color+'66'),borderRadius:4,borderSkipped:false,order:1}
+      ]},
+      options:{
+        clip:false,responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:10,family:'DM Sans'},boxWidth:10,padding:8}},
+          tooltip:{mode:'index',callbacks:{afterBody:items=>{
+            const i=items[0]?.dataIndex; if(i===undefined) return [];
+            const d=v26[i]-v25[i];
+            const p=v25[i]>0?(d/v25[i]*100).toFixed(1)+'%':'base zero em 2025';
+            return [`Var: ${d>0?'+':''}${d} (${v25[i]>0?(d>0?'+':'')+p:p})`];
+          }}}
+        },
+        scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}},min:0}},
+        layout:{padding:{top:22}}
+      },
+      plugins:[{id:'mLbl_'+cid,afterDatasetsDraw(chart){
+        const {ctx}=chart;
+        chart.data.datasets.forEach((ds,di)=>{
+          ds.data.forEach((v,i)=>{
+            const bar=chart.getDatasetMeta(di).data[i];
+            ctx.save(); ctx.fillStyle=di===0?'#9196a8':'#eceef3';
+            ctx.font=`600 ${di===0?'10':'11'}px DM Sans`; ctx.textAlign='center';
+            ctx.fillText(v,bar.x,bar.y-14); ctx.restore();
+          });
+        });
+      }}]
+    });
+  }
+  buildM('ch-c25-denza',   'Denza',   '#22B8C4');
+  buildM('ch-c25-bmw',     'BMW',     '#378ADD');
+  buildM('ch-c25-lr',      'LR',      '#1D9E75');
+  buildM('ch-c25-porsche', 'Porsche', '#E24B4A');
+  buildM('ch-c25-volvo',   'Volvo',   '#185FA5');
+
+  // Tabela
+  const tbl=document.getElementById('tbl-comp25');
+  const gc2='rgba(255,255,255,0.06)', tc2='#5c6070';
+  let html=`<thead><tr style="background:var(--bg3)">
+    <th style="text-align:left;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Marca</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">2025</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">2026</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Var. un</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Var. %</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Share 25</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Share 26</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Δ Share</th>
+  </tr></thead><tbody>`;
+  const tdS='padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)';
+  const tdSL='padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text)';
+  MARCAS.forEach((m,i)=>{
+    const v25=AC25[i],v26=AC26[i],d=v26-v25,p=(d/v25*100).toFixed(1);
+    const s25=(v25/T25*100).toFixed(1),s26=(v26/T26*100).toFixed(1),ds=(parseFloat(s26)-parseFloat(s25)).toFixed(1);
+    const cl=d>=0?'color:var(--gl);font-weight:600':'color:var(--red);font-weight:600';
+    const clDs=parseFloat(ds)>=0?'color:var(--gl);font-weight:600':'color:var(--red);font-weight:600';
+    html+=`<tr>
+      <td style="${tdSL}">${m}</td>
+      <td style="${tdS}">${v25.toLocaleString('pt-BR')}</td>
+      <td style="${tdS};${cl}">${v26.toLocaleString('pt-BR')}</td>
+      <td style="${tdS};${cl}">${d>0?'+':''}${d.toLocaleString('pt-BR')}</td>
+      <td style="${tdS};${cl}">${d>0?'+':''}${p}%</td>
+      <td style="${tdS}">${s25}%</td>
+      <td style="${tdS};${cl}">${s26}%</td>
+      <td style="${tdS};${clDs}">${parseFloat(ds)>0?'+':''}${ds}pp</td>
+    </tr>`;
+  });
+  const totDt=T26-T25,totDp=(totDt/T25*100).toFixed(1);
+  html+=`<tr style="border-top:1px solid var(--border2)">
+    <td style="${tdSL}">TOTAL</td>
+    <td style="${tdS};font-weight:700;color:var(--text)">${T25.toLocaleString('pt-BR')}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${T26.toLocaleString('pt-BR')}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${totDt.toLocaleString('pt-BR')}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${totDp}%</td>
+    <td style="${tdS};font-weight:700;color:var(--text)">100%</td>
+    <td style="${tdS};font-weight:700;color:var(--text)">100%</td>
+    <td style="${tdS}">—</td>
+  </tr>`;
+  html+='</tbody>';
+  tbl.innerHTML=html;
+}
+
+function sp(section, period, btn) {
+  ST[section] = period;
+  btn.parentElement.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(section);
+  renderBarH(section);
+}
+
+
+// ── COMPARATIVO PREMIUM CE 25×26 ─────────────────────────────────────────────
+function initCompCE() {
+  const MARCAS  = ['Porsche','BMW','Mercedes','Land Rover','Volvo','Audi','Lexus'];
+  const CORES   = ['#E24B4A','#378ADD','#7a7470','#1D9E75','#185FA5','#EF9F27','#888780'];
+  const MESES5  = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+  const AC25    = [67, 107, 63, 41, 67, 41, 23];
+  const AC26    = [85, 81, 55, 45, 57, 32, 14];
+  const T25 = AC25.reduce((a,b)=>a+b,0);
+  const T26 = AC26.reduce((a,b)=>a+b,0);
+
+  // Denza como marca premium — dado real (aba Denza BR): CE acumulado jan–jun/26 = 56 un.
+  // 2025: 2 un. no Ceará (fonte: tabela nacional Denza por estado, ano completo 2025 — CE=2/42 total BR).
+  const D25 = 2, D26 = 56;
+  const MARCAS2 = [...MARCAS, 'Denza'];
+  const CORES2  = [...CORES, '#22B8C4'];
+  const AC25_2  = [...AC25, D25];
+  const AC26_2  = [...AC26, D26];
+  const T25D = T25 + D25, T26D = T26 + D26;
+  const dtD = T26D - T25D, dpD = (dtD/T25D*100).toFixed(1);
+
+  // Cards
+  const pI=MARCAS.indexOf('Porsche');
+  const pDp=((AC26[pI]-AC25[pI])/AC25[pI]*100).toFixed(1);
+  const pLidera = AC26[pI]===Math.max(...AC26);
+  document.getElementById('mc-compce').innerHTML = `
+    <div class="mc"><div class="mc-lbl">Total Premium CE 2025</div><div class="mc-val">${T25D}</div><div class="mc-sub">jan–jun · com Denza</div></div>
+    <div class="mc mc-a"><div class="mc-lbl">Total Premium CE 2026</div><div class="mc-val">${T26D}</div><div class="mc-sub">jan–jun · com Denza</div></div>
+    <div class="mc ${dtD>=0?'mc-g':'mc-r'}"><div class="mc-lbl">Variação do Mercado</div><div class="mc-val">${dtD>0?'+':''}${dtD}</div><div class="mc-sub">${dpD>0?'+':''}${dpD}% vs jan–jun 2025</div></div>
+    <div class="mc mc-g"><div class="mc-lbl">Porsche CE 2026</div><div class="mc-val">${AC26[pI]}</div><div class="mc-sub">${pDp>0?'+':''}${pDp}% vs 2025${pLidera?' — lidera':''}</div></div>
+    <div class="mc" style="border-left:3px solid #22B8C4"><div class="mc-lbl">Denza CE 2026 (entrante)</div><div class="mc-val">${D26}</div><div class="mc-sub">${D25} em 2025 → ${D26} em 2026</div></div>`;
+
+  // Acumulado agrupado (inclui Denza como marca premium)
+  new Chart(document.getElementById('ch-ce-acum'),{
+    type:'bar',
+    data:{labels:MARCAS2,datasets:[
+      {label:'Jan–Jun 2025',data:AC25_2,backgroundColor:CORES2.map(c=>c+'44'),borderRadius:4,borderSkipped:false},
+      {label:'Jan–Jun 2026',data:AC26_2,backgroundColor:CORES2.map(c=>c+'cc'),borderRadius:4,borderSkipped:false}
+    ]},
+    options:{
+      clip:false,responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11,family:'DM Sans'},boxWidth:12,padding:10}},tooltip:{mode:'index'}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},
+      layout:{padding:{top:28}}
+    },
+    plugins:[{id:'ceAcumLbl',afterDatasetsDraw(chart){
+      const {ctx}=chart;
+      chart.data.datasets.forEach((ds,di)=>{
+        ds.data.forEach((v,i)=>{
+          const bar=chart.getDatasetMeta(di).data[i];
+          ctx.save(); ctx.fillStyle=di===0?'#9196a8':'#eceef3';
+          ctx.font='600 11px DM Sans'; ctx.textAlign='center';
+          ctx.fillText(v,bar.x,bar.y-14); ctx.restore();
+        });
+      });
+    }}]
+  });
+
+  // Variação % (sem Lexus)
+  const idxVCE = MARCAS.map((m,i)=>i).filter(i=>MARCAS[i]!=='Lexus');
+  const MARCAS_VCE = idxVCE.map(i=>MARCAS[i]);
+  const VARS = idxVCE.map(i=>parseFloat(((AC26[i]-AC25[i])/AC25[i]*100).toFixed(1)));
+  new Chart(document.getElementById('ch-ce-var'),{
+    type:'bar',
+    data:{labels:MARCAS_VCE,datasets:[{
+      data:VARS,
+      backgroundColor:VARS.map(v=>v>=0?'rgba(29,158,117,0.75)':'rgba(226,75,74,0.75)'),
+      borderRadius:5,borderSkipped:false
+    }]},
+    options:{
+      clip:false,indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw}%`}}},
+      scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:'#9196a8',font:{size:12,weight:'500'}}}},
+      layout:{padding:{right:70}}
+    },
+    plugins:[{id:'ceVarLbl',afterDatasetsDraw(chart){
+      const {ctx}=chart;
+      chart.data.datasets[0].data.forEach((v,i)=>{
+        const bar=chart.getDatasetMeta(0).data[i];
+        ctx.save(); ctx.fillStyle=v>=0?'#2ec99a':'#E24B4A';
+        ctx.font='700 11px DM Mono,monospace'; ctx.textAlign='left';
+        ctx.fillStyle = v>=0 ? '#2ec99a' : '#FFFFFF';
+        ctx.fillText((v>0?'+':'')+v+'%',bar.x+8,bar.y+4); ctx.restore();
+      });
+    }}]
+  });
+
+  // Tabela
+  const tbl=document.getElementById('tbl-compce');
+  const tdS='padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)';
+  const tdSL='padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text)';
+  let html=`<thead><tr style="background:var(--bg3)">
+    <th style="text-align:left;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Marca</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">2025</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">2026</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Var. un</th>
+    <th style="text-align:right;padding:9px 12px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border2)">Var. %</th>
+  </tr></thead><tbody>`;
+  MARCAS2.forEach((m,i)=>{
+    const v25=AC25_2[i],v26=AC26_2[i],d=v26-v25;
+    const isNovo = v25===0;
+    const p = isNovo ? null : (d/v25*100).toFixed(1);
+    const cl=d>=0?'color:var(--gl);font-weight:600':'color:var(--red);font-weight:600';
+    html+=`<tr${m==='Denza'?' style="background:rgba(34,184,196,0.07)"':''}>
+      <td style="${tdSL}${m==='Denza'?';color:#22B8C4':''}">${m}${m==='Denza'?' <span style=\"font-size:9px;font-weight:700;color:#22B8C4;border:1px solid #22B8C4;border-radius:8px;padding:1px 6px;margin-left:4px\">NOVO PREMIUM</span>':''}</td>
+      <td style="${tdS}">${v25}</td>
+      <td style="${tdS};${cl}">${v26}</td>
+      <td style="${tdS};${cl}">${d>0?'+':''}${d}</td>
+      <td style="${tdS};${cl}">${isNovo?'—':(d>0?'+':'')+p+'%'}</td>
+    </tr>`;
+  });
+  const totDt=T26-T25,totDp=(totDt/T25*100).toFixed(1);
+  html+=`<tr style="border-top:1px solid var(--border2)">
+    <td style="${tdSL}">TOTAL (sem Denza · oficial FENABRAVE)</td>
+    <td style="${tdS};font-weight:700;color:var(--text)">${T25}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${T26}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${totDt}</td>
+    <td style="${tdS};color:var(--red);font-weight:700">${totDp}%</td>
+  </tr>`;
+  html+=`<tr>
+    <td style="${tdSL};color:#22B8C4">TOTAL + Denza (cenário ampliado)</td>
+    <td style="${tdS};font-weight:700;color:var(--text)">${T25D}</td>
+    <td style="${tdS};color:#22B8C4;font-weight:700">${T26D}</td>
+    <td style="${tdS};color:#2ec99a;font-weight:700">+${dtD}</td>
+    <td style="${tdS};color:#2ec99a;font-weight:700">+${dpD}%</td>
+  </tr>`;
+  html+='</tbody>';
+  tbl.innerHTML=html;
+}
+
+
+
+function initDenza() {
+  const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const dz25=[3,0,0,0,1,0,0,0,0,0,23,15];
+  const dz26=[130,124,112,88,333,566,null,null,null,null,null,null];
+  const estados=['SP','DF','RJ','SC','MG','PE','CE','PR','AL','ES','RS','RN','BA','PI','GO','MS','PB'];
+  // Base real por estado, jan–jun 2026 (fonte: tabela nacional Denza por estado/mês)
+  const estadosMensal = {
+    SP:[61,44,36,51,122,196], DF:[32,50,23,20,63,110], RJ:[4,15,30,4,44,52], SC:[20,4,1,2,44,49],
+    MG:[11,4,7,0,10,28],      PE:[0,0,2,7,18,30],       CE:[0,0,0,1,14,41],  PR:[2,7,10,3,8,14],
+    AL:[0,0,0,0,0,27],        ES:[0,0,0,0,5,6],          RS:[0,0,0,0,2,7],    RN:[0,0,1,0,1,3],
+    BA:[0,0,1,0,0,1],         PI:[0,0,0,0,1,1],          GO:[0,0,0,0,1,0],    MS:[0,0,0,0,0,1],
+    PB:[0,0,1,0,0,0]
+  };
+  const PERIODOS = ['jan','fev','mar','abril','maio','jun'];
+  const PERIODOS_LBL = { jan:'Janeiro', fev:'Fevereiro', mar:'Março', abril:'Abril', maio:'Maio', jun:'Junho', acum:'jan–jun' };
+
+  function valsPeriodo(p) {
+    if (p==='acum') return estados.map(s=>estadosMensal[s].reduce((a,b)=>a+b,0));
+    const i = PERIODOS.indexOf(p);
+    return estados.map(s=>estadosMensal[s][i]);
+  }
+
+  function updateDenzaPeriodo(p) {
+    const vals = valsPeriodo(p);
+    const total = vals.reduce((a,b)=>a+b,0);
+    const sorted = estados.map((s,i)=>[s,vals[i]]).sort((a,b)=>b[1]-a[1]);
+    const ceVal = vals[estados.indexOf('CE')];
+    const ceRank = sorted.findIndex(x=>x[0]==='CE')+1;
+    const ldr = total>0 ? sorted[0] : ['—',0];
+    const ativos = vals.filter(v=>v>0).length;
+    const lbl = PERIODOS_LBL[p];
+
+    document.getElementById('mc-denza').innerHTML=`
+      <div class="mc"><div class="mc-lbl">Total 2025</div><div class="mc-val">42</div><div class="mc-sub">unidades · ano completo</div></div>
+      <div class="mc mc-a"><div class="mc-lbl">Total — ${lbl}</div><div class="mc-val">${total.toLocaleString('pt-BR')}</div><div class="mc-sub">${p==='acum'?'32,2× o total de 2025':'unidades no mês'}</div></div>
+      <div class="mc mc-g"><div class="mc-lbl">Líder — ${lbl}</div><div class="mc-val">${ldr[0]}</div><div class="mc-sub">${total>0?ldr[1].toLocaleString('pt-BR')+' un · '+(ldr[1]/total*100).toFixed(1)+'%':'sem operação'}</div></div>
+      <div class="mc mc-a"><div class="mc-lbl">Ceará — ${lbl}</div><div class="mc-val">${ceVal}</div><div class="mc-sub">${ceVal>0?ceRank+'º no ranking · '+(ceVal/total*100).toFixed(1)+'% share':'sem operação no mês'}</div></div>
+      <div class="mc"><div class="mc-lbl">Estados Ativos</div><div class="mc-val">${ativos}</div><div class="mc-sub">de 17 com emplacamento</div></div>`;
+
+    document.getElementById('tt-dz-rank').textContent = `Ranking por estado — ${p==='acum'?'jan–jun 2026':lbl+'/2026'}`;
+
+    if (CH['ch-dz-rank']) {
+      const sLbls = sorted.map(x=>x[0]);
+      const sVals = sorted.map(x=>x[1]);
+      CH['ch-dz-rank'].data.labels = sLbls;
+      CH['ch-dz-rank'].data.datasets[0].data = sVals;
+      CH['ch-dz-rank'].data.datasets[0].backgroundColor = sLbls.map(s=>s==='CE'?'#EF9F27cc':'#378ADDcc');
+      CH['ch-dz-rank']._total = total;
+      CH['ch-dz-rank'].update('active');
+    }
+  }
+  window.dzSetPeriod = function(p, btn) {
+    btn.parentElement.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    updateDenzaPeriodo(p);
+  };
+
+  new Chart(document.getElementById('ch-dz-ev'),{type:'bar',data:{labels:MESES,datasets:[
+    {label:'2025',data:dz25,backgroundColor:'rgba(128,128,128,0.25)',borderRadius:3,borderSkipped:false,order:2},
+    {label:'2026',data:dz26,backgroundColor:'#378ADDcc',borderRadius:3,borderSkipped:false,order:1}
+  ]},options:{clip:false,responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'bottom',labels:{color:'#9196a8',font:{size:11,family:'DM Sans'},boxWidth:12,padding:10}},tooltip:{mode:'index',callbacks:{label:ctx=>{if(ctx.raw===null)return null;return ` ${ctx.dataset.label}: ${ctx.raw} un`;}}}},
+    scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}},min:0}},layout:{padding:{top:24}}},
+  plugins:[{id:'dzEvLbl',afterDatasetsDraw(chart){const{ctx}=chart;
+    [[1,'#378ADD'],[0,'#9196a8']].forEach(([di,col])=>{chart.data.datasets[di].data.forEach((v,i)=>{if(!v)return;const bar=chart.getDatasetMeta(di).data[i];ctx.save();ctx.fillStyle=col;ctx.font='500 10px DM Sans';ctx.textAlign='center';ctx.fillText(v,bar.x,bar.y-14);ctx.restore();});});}}]});
+
+  CH['ch-dz-rank'] = new Chart(document.getElementById('ch-dz-rank'),{type:'bar',data:{labels:estados,datasets:[{data:valsPeriodo('acum'),backgroundColor:estados.map(s=>s==='CE'?'#EF9F27cc':'#378ADDcc'),borderRadius:4,borderSkipped:false}]},
+    options:{clip:false,indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const t=ctx.chart._total||1;return `${ctx.raw} un (${(ctx.raw/t*100).toFixed(1)}%)`;}}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{display:false},ticks:{color:tc,font:{size:10}}}},layout:{padding:{right:60}}},
+  plugins:[{id:'dzRkLbl',afterDatasetsDraw(chart){const{ctx}=chart;const data=chart.data.datasets[0].data,lbls=chart.data.labels;
+    data.forEach((v,i)=>{const bar=chart.getDatasetMeta(0).data[i];const isCE=lbls[i]==='CE';ctx.save();ctx.fillStyle=isCE?'#EF9F27':'#378ADD';ctx.font=`${isCE?'500':'400'} 10px DM Mono`;ctx.textAlign='left';ctx.fillText(v,bar.x+6,bar.y+4);ctx.restore();});}}]});
+
+  const mes26=[130,124,112,88,333,566];
+  new Chart(document.getElementById('ch-dz-mes'),{type:'bar',data:{labels:['Jan','Fev','Mar','Abr','Mai','Jun'],datasets:[{data:mes26,backgroundColor:['#378ADDaa','#378ADDaa','#378ADDaa','#378ADDaa','#378ADDaa','#1D9E75cc'],borderRadius:5,borderSkipped:false}]},
+    options:{clip:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:12}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:11}},min:0}},layout:{padding:{top:28}}},
+  plugins:[{id:'dzMesLbl',afterDatasetsDraw(chart){const{ctx}=chart;mes26.forEach((v,i)=>{const bar=chart.getDatasetMeta(0).data[i];ctx.save();ctx.fillStyle=i===5?'#1D9E75':'#378ADD';ctx.font='500 12px DM Sans';ctx.textAlign='center';ctx.fillText(v,bar.x,bar.y-14);ctx.restore();});}}]});
+
+  updateDenzaPeriodo('acum');
+}
+
+
+function show(name, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  const sec = document.getElementById('sec-' + name);
+  if (!sec) return;
+  sec.classList.add('active');
+  btn.classList.add('active');
+  // Abas com renderCards/renderBarH
+  const dataAbas = ['premium','brasil','dznne'];
+  if (dataAbas.includes(name)) {
+    renderCards(name);
+    if (!CH['ch-' + name]) {
+      renderBarH(name);
+      if (name === 'brasil')  { requestAnimationFrame(() => { initBrasilExtra(); }); }
+      if (name === 'premium') { requestAnimationFrame(() => { if (!CH['comp_done']) { initComparativo(); CH['comp_done'] = true; } }); }
+    }
+  }
+  // Abas com init dedicado
+  const dedicated = { bmw: initBMW, comp25: initComp25, compce: initCompCE, denza: initDenza };
+  if (dedicated[name] && !CH[name + '_done']) {
+    requestAnimationFrame(() => { dedicated[name](); CH[name + '_done'] = true; });
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderCards('brasil');
+renderBarH('brasil');
+requestAnimationFrame(() => { initBrasilExtra(); });
+
+</script>
+</body>
+</html>
